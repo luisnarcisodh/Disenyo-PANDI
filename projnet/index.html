@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Disenyo Pandi | Barong Depot</title>
+    <!-- Tailwind CSS for Modern Styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#3a1515', // Original maroon/brown
+                            light: '#F0F2BD', // Original pale yellow
+                            accent: '#C19A6B', // Gold/Bronze accent
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #3a1515; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #5a2525; }
+
+        /* Carousel Animation */
+        .fade { animation-name: fade; animation-duration: 1.5s; }
+        @keyframes fade { from {opacity: .4} to {opacity: 1} }
+
+        /* Glassmorphism */
+        .glass { background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px); }
+        .glass-dark { background: rgba(58, 21, 21, 0.85); backdrop-filter: blur(10px); }
+    </style>
+</head>
+<body class="font-sans bg-gray-50 text-gray-800 antialiased overflow-x-hidden">
+
+    <!-- Navigation Bar -->
+    <nav class="fixed w-full z-50 glass shadow-md transition-all duration-300" id="navbar">
+        <!-- Top Bar (Dark) -->
+        <div class="bg-brand-dark text-white px-6 py-2 flex justify-between items-center text-sm">
+            <div class="flex gap-4">
+                <a href="#" class="hover:text-brand-accent transition"><i class="fab fa-facebook"></i> Disenyo Pandi</a>
+                <a href="#" class="hover:text-brand-accent transition"><i class="fab fa-instagram"></i> @disenyopandi</a>
+            </div>
+            <div class="flex gap-4 items-center">
+                <button onclick="toggleModal('authModal')" class="hover:text-brand-accent transition font-semibold"><i class="fas fa-user-circle mr-1"></i></button>
+                <span class="text-gray-400">|</span>
+                <button onclick="toggleCart()" class="hover:text-brand-accent transition relative font-semibold">
+                    <i class="fas fa-shopping-basket mr-1"></i> 
+                    <span id="cart-badge" class="absolute -top-2 -right-3 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center hidden">0</span>
+                </button>
+            </div>
+        </div>
+        <!-- Bottom Bar (Links) -->
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-3xl font-serif font-bold text-brand-dark tracking-wider flex flex-col leading-none">
+                <span>Disenyo</span>
+                <span class="text-sm tracking-[0.3em] text-brand-accent font-sans">PANDI</span>
+            </div>
+            <div class="hidden md:flex gap-8 font-medium text-brand-dark uppercase text-sm tracking-wide">
+                <a href="#home" class="hover:text-brand-accent transition pb-1 border-b-2 border-transparent hover:border-brand-accent">Home</a>
+                <a href="#about" class="hover:text-brand-accent transition pb-1 border-b-2 border-transparent hover:border-brand-accent">About Us</a>
+                <a href="#how-to" class="hover:text-brand-accent transition pb-1 border-b-2 border-transparent hover:border-brand-accent">How to Order</a>
+                <a href="#catalog" class="hover:text-brand-accent transition pb-1 border-b-2 border-transparent hover:border-brand-accent">Catalog</a>
+                <a href="#contact" class="hover:text-brand-accent transition pb-1 border-b-2 border-transparent hover:border-brand-accent">Contact</a>
+            </div>
+            <button class="md:hidden text-brand-dark text-2xl"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <!-- Hero Section (Carousel) -->
+    <section id="home" class="relative h-screen bg-gray-900 overflow-hidden">
+        <div class="carousel-inner h-full w-full relative">
+            <!-- Slide 1 -->
+            <div class="slide absolute top-0 left-0 w-full h-full fade">
+                <img src="img/barong1.png" class="w-full h-full object-cover opacity-60" alt="Barong">
+            </div>
+            <!-- Slide 2 -->
+            <div class="slide absolute top-0 left-0 w-full h-full fade hidden">
+                <img src="img/bg.png" class="w-full h-full object-cover opacity-60" alt="Wedding">
+            </div>
+            
+            <!-- Hero Text -->
+            <div class="absolute inset-0 flex flex-col items-center justify-center text-center text-white px-4 z-10">
+                <h1 class="text-5xl md:text-7xl font-serif mb-4 shadow-sm">A Masterpiece of Craftsmanship</h1>
+                <p class="text-lg md:text-2xl font-light tracking-wide max-w-2xl mb-8">Where every thread tells a story and every pattern honors a Filipino tradition.</p>
+                <a href="#catalog" class="bg-brand-accent text-white px-8 py-3 rounded-full hover:bg-yellow-600 transition duration-300 font-semibold tracking-wide uppercase text-sm">Shop Collection</a>
+            </div>
+
+            <!-- Controls -->
+            <button onclick="moveSlide(-1)" class="absolute left-4 top-1/2 -translate-y-1/2 text-white/50 hover:text-white text-5xl z-20 transition"><i class="fas fa-chevron-left"></i></button>
+            <button onclick="moveSlide(1)" class="absolute right-4 top-1/2 -translate-y-1/2 text-white/50 hover:text-white text-5xl z-20 transition"><i class="fas fa-chevron-right"></i></button>
+        </div>
+    </section>
+
+    <!-- How to Order Section -->
+    <section id="how-to" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <h2 class="text-4xl font-serif text-brand-dark mb-16">How to Rent or Purchase?</h2>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <!-- Step 1 -->
+                <div class="group relative h-80 rounded-2xl overflow-hidden shadow-lg cursor-pointer">
+                    <img src="img/step1.jpg" class="w-full h-full object-cover transition duration-500 group-hover:scale-110" alt="Step 1">
+                    <div class="absolute inset-0 bg-brand-dark/70 flex flex-col items-center justify-center text-white opacity-0 group-hover:opacity-100 transition duration-300 p-6">
+                        <div class="text-5xl font-serif text-brand-accent mb-4">01</div>
+                        <h3 class="text-2xl font-bold mb-2">Create an Account</h3>
+                        <p class="text-sm font-light text-center mb-4">Sign up to track your orders and rentals easily.</p>
+                        <button onclick="toggleModal('authModal')" class="bg-white text-brand-dark px-6 py-2 rounded-full font-semibold text-sm hover:bg-gray-200">Sign Up</button>
+                    </div>
+                </div>
+                <!-- Step 2 -->
+                <div class="group relative h-80 rounded-2xl overflow-hidden shadow-lg cursor-pointer">
+                    <img src="img/step2.jpg" class="w-full h-full object-cover transition duration-500 group-hover:scale-110" alt="Step 2">
+                    <div class="absolute inset-0 bg-brand-dark/70 flex flex-col items-center justify-center text-white opacity-0 group-hover:opacity-100 transition duration-300 p-6">
+                        <div class="text-5xl font-serif text-brand-accent mb-4">02</div>
+                        <h3 class="text-2xl font-bold mb-2">Browse Catalog</h3>
+                        <p class="text-sm font-light text-center mb-4">Find the perfect design for your special occasion.</p>
+                        <a href="#catalog" class="bg-white text-brand-dark px-6 py-2 rounded-full font-semibold text-sm hover:bg-gray-200">View Designs</a>
+                    </div>
+                </div>
+                <!-- Step 3 -->
+                <div class="group relative h-80 rounded-2xl overflow-hidden shadow-lg cursor-pointer">
+                    <img src="img/step3.jpg" class="w-full h-full object-cover transition duration-500 group-hover:scale-110" alt="Step 3">
+                    <div class="absolute inset-0 bg-brand-dark/70 flex flex-col items-center justify-center text-white opacity-0 group-hover:opacity-100 transition duration-300 p-6">
+                        <div class="text-5xl font-serif text-brand-accent mb-4">03</div>
+                        <h3 class="text-2xl font-bold mb-2">Review Cart</h3>
+                        <p class="text-sm font-light text-center mb-4">Check your items, sizes, and whether you are renting or buying.</p>
+                        <button onclick="toggleCart()" class="bg-white text-brand-dark px-6 py-2 rounded-full font-semibold text-sm hover:bg-gray-200">Open Cart</button>
+                    </div>
+                </div>
+                <!-- Step 4 -->
+                <div class="group relative h-80 rounded-2xl overflow-hidden shadow-lg cursor-pointer">
+                    <img src="img/step4.jpg" class="w-full h-full object-cover transition duration-500 group-hover:scale-110" alt="Step 4">
+                    <div class="absolute inset-0 bg-brand-dark/70 flex flex-col items-center justify-center text-white opacity-0 group-hover:opacity-100 transition duration-300 p-6">
+                        <div class="text-5xl font-serif text-brand-accent mb-4">04</div>
+                        <h3 class="text-2xl font-bold mb-2">Confirm & Pay</h3>
+                        <p class="text-sm font-light text-center mb-4">Upload proof of payment to finalize your downpayment.</p>
+                    </div>
+                </div>
+            </div>
+            <p class="mt-12 text-gray-500 italic">Disenyo Pandi can ship your clothing with utmost care, or you can pick up your order at our store.</p>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="bg-brand-light py-20 relative">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center gap-12">
+            <div class="w-full md:w-1/3">
+                <img src="img/left.jpg" class="rounded-xl shadow-2xl h-[500px] object-cover w-full" alt="Craftsmanship 1">
+            </div>
+            <div class="w-full md:w-1/3 text-center">
+                <h2 class="text-5xl font-serif text-brand-dark mb-8 font-bold">Our Heritage</h2>
+                <p class="text-lg leading-relaxed font-serif text-gray-700">
+                    A masterpiece of Filipino craftsmanship:<br> 
+                    where every thread tells a story and<br> 
+                    every pattern honors a tradition. We take pride in creating garments that celebrate our culture.
+                </p>
+                <!-- <img src="" class="mx-auto mt-8 opacity-50 w-24" alt="Ornament"> -->
+            </div>
+            <div class="w-full md:w-1/3 mt-12 md:mt-24">
+                <img src="img/right.jpg" class="rounded-xl shadow-2xl h-[500px] object-cover w-full" alt="Craftsmanship 2">
+            </div>
+        </div>
+    </section>
+
+    <!-- Catalog Section -->
+    <section id="catalog" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-serif text-brand-dark font-bold mb-4">The Collection</h2>
+                <p class="text-gray-500 max-w-2xl mx-auto">Explore our premium selection of Barong Tagalog and formal wear, available for rent or purchase.</p>
+            </div>
+            
+            <!-- Dynamic Grid Container -->
+            <div id="catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+                <!-- Rendered via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Map Section -->
+    <section id="contact" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row gap-12 items-center">
+            <div class="w-full md:w-1/2">
+                <h2 class="text-4xl font-serif text-brand-dark mb-6 font-bold">Visit Our Store</h2>
+                <div class="rounded-xl overflow-hidden shadow-lg h-80 bg-gray-200 relative">
+                    <!-- Google Maps Iframe Placeholder -->
+                    <iframe src="https://www.google.com/maps/place/Disenyo+Pandi/@14.8978928,120.9444994,17z/data=!3m1!4b1!4m6!3m5!1s0x3397aba8d3eddbf3:0xaa1d01cdd41a3a40!8m2!3d14.8978928!4d120.9470743!16s%2Fg%2F11gfc9sjql?entry=ttu&g_ep=EgoyMDI2MDMzMS4wIKXMDSoASAFQAw%3D%3D" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+            <div class="w-full md:w-1/2 space-y-8">
+                <div class="flex items-start gap-4">
+                    <div class="bg-brand-dark text-white w-12 h-12 rounded-full flex items-center justify-center shrink-0 text-xl"><i class="fas fa-map-marker-alt"></i></div>
+                    <div>
+                        <h4 class="font-bold text-xl text-gray-800">Location</h4>
+                        <p class="text-gray-600 mt-1">VWWX+WFC, Grace Park Street, Bagong Barrio,<br>Pandi, 3014 Bulacan</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-4">
+                    <div class="bg-brand-dark text-white w-12 h-12 rounded-full flex items-center justify-center shrink-0 text-xl"><i class="fas fa-phone"></i></div>
+                    <div>
+                        <h4 class="font-bold text-xl text-gray-800">Contact Number</h4>
+                        <p class="text-gray-600 mt-1">(044)-812-8713</p>
+                    </div>
+                </div>
+                <div class="flex gap-4 mt-6">
+                    <a href="#" class="bg-gray-100 w-12 h-12 rounded-full flex items-center justify-center text-brand-dark hover:bg-brand-dark hover:text-white transition text-xl"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="bg-gray-100 w-12 h-12 rounded-full flex items-center justify-center text-brand-dark hover:bg-brand-dark hover:text-white transition text-xl"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-brand-dark text-white text-center py-6 border-t border-white/10">
+        <p class="text-sm text-gray-400">&copy; 2024 Disenyo Pandi Wedding Depot. All Rights Reserved.</p>
+    </footer>
+
+    <!-- ================= MODALS & OVERLAYS ================= -->
+
+    <!-- Single Dynamic Product Modal -->
+    <div id="productModal" class="fixed inset-0 z-[100] hidden items-center justify-center">
+        <!-- Backdrop -->
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="toggleModal('productModal')"></div>
+        <!-- Content -->
+        <div class="bg-white w-11/12 max-w-4xl max-h-[90vh] rounded-2xl shadow-2xl relative z-10 flex flex-col md:flex-row overflow-hidden animate-[scaleIn_0.3s_ease-out]">
+            <button onclick="toggleModal('productModal')" class="absolute top-4 right-4 w-10 h-10 bg-white/80 rounded-full flex items-center justify-center text-gray-800 hover:bg-gray-200 z-20"><i class="fas fa-times"></i></button>
+            
+            <div class="w-full md:w-1/2 bg-gray-100 h-64 md:h-auto relative">
+                <img id="modal-img" src="" class="w-full h-full object-cover" alt="Product Image">
+            </div>
+            <div class="w-full md:w-1/2 p-8 md:p-10 overflow-y-auto">
+                <div class="uppercase tracking-widest text-brand-accent text-xs font-bold mb-2">Collection</div>
+                <h2 id="modal-title" class="text-3xl font-serif font-bold text-brand-dark mb-2"></h2>
+                <h3 id="modal-price" class="text-2xl font-semibold text-gray-800 mb-6"></h3>
+                
+                <div class="prose prose-sm text-gray-600 mb-8">
+                    <p id="modal-desc">Made from traditional linen silk by Filipino craftsmen. Natural color with embroidery details in front. Full collar, half open.</p>
+                    <ul class="mt-4 list-disc pl-5">
+                        <li>Easy care: Dry clean after every use</li>
+                        <li>Model is 5'8" and wears a Medium</li>
+                    </ul>
+                </div>
+
+                <div class="mb-6">
+                    <label class="block text-sm font-semibold text-gray-800 mb-2">Select Size</label>
+                    <div class="flex gap-3">
+                        <button class="size-btn border border-gray-300 w-12 h-12 rounded-lg flex items-center justify-center hover:border-brand-dark hover:text-brand-dark transition focus:bg-brand-dark focus:text-white">S</button>
+                        <button class="size-btn border border-gray-300 w-12 h-12 rounded-lg flex items-center justify-center hover:border-brand-dark hover:text-brand-dark transition focus:bg-brand-dark focus:text-white">M</button>
+                        <button class="size-btn border border-gray-300 w-12 h-12 rounded-lg flex items-center justify-center hover:border-brand-dark hover:text-brand-dark transition focus:bg-brand-dark focus:text-white">L</button>
+                    </div>
+                </div>
+
+                <div class="flex gap-4 mt-8">
+                    <button onclick="addToCart('Rent')" class="flex-1 border-2 border-brand-dark text-brand-dark py-3 rounded-xl font-semibold hover:bg-brand-dark hover:text-white transition">Rent</button>
+                    <button onclick="addToCart('Purchase')" class="flex-1 bg-brand-dark text-white py-3 rounded-xl font-semibold hover:bg-brand-dark/90 transition shadow-lg shadow-brand-dark/30">Purchase</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Side Cart Drawer -->
+    <div id="cartDrawer" class="fixed inset-y-0 right-0 w-full md:w-[450px] bg-white shadow-2xl z-[110] transform translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="bg-brand-dark text-white px-6 py-5 flex justify-between items-center">
+            <h2 class="text-xl font-serif font-bold"><i class="fas fa-shopping-basket mr-2 text-brand-accent"></i> Your Basket</h2>
+            <button onclick="toggleCart()" class="text-white hover:text-brand-accent transition text-xl"><i class="fas fa-times"></i></button>
+        </div>
+        
+        <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-4 bg-gray-50">
+            <!-- Cart items render here via JS -->
+            <div class="text-center text-gray-400 mt-10" id="empty-cart-msg">
+                <i class="fas fa-box-open text-5xl mb-4 opacity-50"></i>
+                <p>Your basket is currently empty.</p>
+            </div>
+        </div>
+
+        <div class="p-6 bg-white border-t border-gray-100 shadow-[0_-10px_20px_rgba(0,0,0,0.02)]">
+            <div class="flex justify-between text-gray-600 mb-2"><span>Subtotal:</span> <span id="cart-subtotal" class="font-semibold">₱0.00</span></div>
+            <div class="flex justify-between text-lg font-bold text-brand-dark mb-4 border-b pb-4">
+                <span>Downpayment (20%):</span> <span id="cart-downpayment" class="text-brand-accent">₱0.00</span>
+            </div>
+            
+            <div class="mb-4">
+                <label class="block text-sm font-semibold mb-2 text-gray-700">Fulfillment Options:</label>
+                <div class="flex gap-2">
+                    <button class="flex-1 border border-gray-300 py-2 rounded text-sm hover:border-brand-dark focus:bg-gray-100">Delivery</button>
+                    <button class="flex-1 border border-gray-300 py-2 rounded text-sm hover:border-brand-dark focus:bg-gray-100">Walk-in</button>
+                </div>
+            </div>
+
+            <button onclick="alert('Proceeding to Checkout! (Backend Integration Required)')" class="w-full bg-green-600 text-white py-3 rounded-xl font-bold hover:bg-green-700 transition shadow-lg shadow-green-600/30 flex justify-center items-center gap-2">
+                <i class="fas fa-check-circle"></i> Confirm Order
+            </button>
+        </div>
+    </div>
+    <!-- Cart Overlay -->
+    <div id="cartOverlay" onclick="toggleCart()" class="fixed inset-0 bg-black/50 z-[105] hidden backdrop-blur-sm transition-opacity"></div>
+
+    <!-- Login/Signup Modal -->
+    <div id="authModal" class="fixed inset-0 z-[100] hidden items-center justify-center">
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="toggleModal('authModal')"></div>
+        <div class="bg-white w-11/12 max-w-md rounded-2xl shadow-2xl relative z-10 p-8">
+            <button onclick="toggleModal('authModal')" class="absolute top-4 right-4 text-gray-400 hover:text-gray-800"><i class="fas fa-times text-xl"></i></button>
+            <div class="text-center mb-8">
+                <h2 class="text-3xl font-serif text-brand-dark font-bold">Welcome</h2>
+                <p class="text-gray-500 text-sm mt-1">Sign in to manage your orders</p>
+            </div>
+            
+            <!-- Dummy Form -->
+            <form onsubmit="event.preventDefault(); alert('Login Successful!'); toggleModal('authModal');" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
+                    <input type="email" required class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand-dark focus:border-transparent">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+                    <input type="password" required class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand-dark focus:border-transparent">
+                </div>
+                <button type="submit" class="w-full bg-brand-dark text-white py-3 rounded-lg font-bold hover:bg-brand-dark/90 transition shadow-md">Sign In</button>
+            </form>
+            
+            <div class="mt-6 text-center text-sm text-gray-600">
+                Don't have an account? <a href="#" class="text-brand-accent font-bold hover:underline">Create one</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Javascript Logic -->
+    <script>
+        // --- 1. Product Data ---
+        // Using high-quality placeholder images
+        const products = [
+            { id: 1, name: "Adam Silk Long Sleeved Barong", price: 6900, type: "Men's", img: "img/bar1.webp?auto=format&fit=crop&q=80&w=600"},
+            { id: 2, name: "Linen Silk Demeter Barong", price: 7999, type: "Men's", img: "img/bar2.webp?auto=format&fit=crop&q=80&w=600"},
+            { id: 3, name: "Conrado Cocoon Barong", price: 7999, type: "Men's", img: "img/bar3.webp?auto=format&fit=crop&q=80&w=600"},
+            { id: 4, name: "Coat Long Sleeves Barong", price: 9999, type: "Men's", img: "img/bar4.webp?auto=format&fit=crop&q=80&w=600" },
+            { id: 5, name: "Classic Piña Jusi Barong", price: 5500, type: "Men's", img: "img/bar5.webp?auto=format&fit=crop&q=80&w=600" },
+            { id: 6, name: "Modern Fit Emroidered Barong", price: 8500, type: "Men's", img: "img/bar6.webp?auto=format&fit=crop&q=80&w=600" },
+            { id: 7, name: "Mestiza Filipiniana Gown", price: 12000, type: "Women's", img: "img/bar7.webp?auto=format&fit=crop&q=80&w=600" },
+            { id: 8, name: "Maria Clara Modern Terno", price: 15000, type: "Women's", img: "img/bar8.webp?auto=format&fit=crop&q=80&w=600" }
+        ];
+
+        // --- 2. Render Catalog ---
+        const catalogGrid = document.getElementById('catalog-grid');
+        products.forEach(p => {
+            catalogGrid.innerHTML += `
+                <div class="bg-white rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden group cursor-pointer border border-gray-100" onclick="openProduct(${p.id})">
+                    <div class="h-80 overflow-hidden relative">
+                        <img src="${p.img}" class="w-full h-full object-cover transition duration-500 group-hover:scale-105" alt="${p.name}">
+                        <div class="absolute top-4 left-4 bg-white/90 backdrop-blur text-xs font-bold px-3 py-1 rounded-full text-brand-dark">${p.type}</div>
+                        <div class="absolute inset-0 bg-brand-dark/20 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
+                            <span class="bg-white text-brand-dark px-6 py-2 rounded-full font-bold shadow-lg transform translate-y-4 group-hover:translate-y-0 transition duration-300">Quick View</span>
+                        </div>
+                    </div>
+                    <div class="p-6 text-center">
+                        <h3 class="font-serif font-bold text-lg text-brand-dark mb-1">${p.name}</h3>
+                        <p class="text-brand-accent font-semibold">₱${p.price.toLocaleString()}</p>
+                    </div>
+                </div>
+            `;
+        });
+
+        // --- 3. Carousel Logic ---
+        let slideIndex = 0;
+        const slides = document.querySelectorAll(".slide");
+        
+        function showSlide(n) {
+            slides.forEach(slide => slide.classList.add("hidden"));
+            if (n >= slides.length) slideIndex = 0;
+            if (n < 0) slideIndex = slides.length - 1;
+            slides[slideIndex].classList.remove("hidden");
+        }
+        function moveSlide(n) { showSlide(slideIndex += n); }
+        // Auto play
+        setInterval(() => moveSlide(1), 5000); 
+
+        // --- 4. Modal Logic ---
+        let currentProduct = null;
+        function toggleModal(id) {
+            const modal = document.getElementById(id);
+            if (modal.classList.contains('hidden')) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            } else {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        function openProduct(id) {
+            currentProduct = products.find(p => p.id === id);
+            document.getElementById('modal-img').src = currentProduct.img;
+            document.getElementById('modal-title').innerText = currentProduct.name;
+            document.getElementById('modal-price').innerText = `₱${currentProduct.price.toLocaleString()}`;
+            toggleModal('productModal');
+        }
+
+        // --- 5. Cart Logic ---
+        let cart = [];
+        
+        function toggleCart() {
+            const drawer = document.getElementById('cartDrawer');
+            const overlay = document.getElementById('cartOverlay');
+            if (drawer.classList.contains('translate-x-full')) {
+                drawer.classList.remove('translate-x-full');
+                overlay.classList.remove('hidden');
+            } else {
+                drawer.classList.add('translate-x-full');
+                overlay.classList.add('hidden');
+            }
+        }
+
+        function addToCart(actionType) {
+            if(!currentProduct) return;
+            cart.push({ ...currentProduct, action: actionType });
+            updateCartUI();
+            toggleModal('productModal');
+            toggleCart(); // Open cart to show added item
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const cartItemsContainer = document.getElementById('cart-items');
+            const badge = document.getElementById('cart-badge');
+            const emptyMsg = document.getElementById('empty-cart-msg');
+            
+            cartItemsContainer.innerHTML = '';
+            let total = 0;
+
+            if (cart.length === 0) {
+                cartItemsContainer.appendChild(emptyMsg);
+                emptyMsg.classList.remove('hidden');
+                badge.classList.add('hidden');
+            } else {
+                emptyMsg.classList.add('hidden');
+                badge.classList.remove('hidden');
+                badge.innerText = cart.length;
+
+                cart.forEach((item, index) => {
+                    total += item.price;
+                    cartItemsContainer.innerHTML += `
+                        <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-100 flex gap-4 items-center animate-[fade_0.3s_ease-in]">
+                            <img src="${item.img}" class="w-16 h-16 rounded-md object-cover">
+                            <div class="flex-1">
+                                <h4 class="font-bold text-gray-800 text-sm leading-tight">${item.name}</h4>
+                                <div class="text-xs text-gray-500 mt-1">Mode: <span class="${item.action === 'Rent' ? 'text-blue-600' : 'text-green-600'} font-semibold">${item.action}</span></div>
+                                <div class="text-brand-accent font-bold mt-1">₱${item.price.toLocaleString()}</div>
+                            </div>
+                            <button onclick="removeFromCart(${index})" class="text-gray-400 hover:text-red-500 transition"><i class="fas fa-trash"></i></button>
+                        </div>
+                    `;
+                });
+            }
+
+            document.getElementById('cart-subtotal').innerText = `₱${total.toLocaleString()}`;
+            // 20% Downpayment calculation
+            document.getElementById('cart-downpayment').innerText = `₱${(total * 0.20).toLocaleString()}`;
+        }
+        
+        // Change navbar bg on scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('bg-white/95');
+                nav.classList.remove('glass');
+            } else {
+                nav.classList.add('glass');
+                nav.classList.remove('bg-white/95');
+            }
+        });
+
+    </script>
+</body>
+</html>
